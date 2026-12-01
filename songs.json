@@ -1,0 +1,17 @@
+{
+  "jahr": 2026,
+  "zeitzone": "Europe/Berlin",
+  "fuer": "Ama",
+  "von": "Magnus",
+  "songs": [
+    {
+      "tag": 1,
+      "titel": "Out Of This World (EP)",
+      "interpret": "Hendrix Frankenreiter",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3d/78/28/3d782849-7d48-b118-fe58-64b393c8270a/3586984.jpg/600x600bb.jpg",
+      "cover2": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3d/78/28/3d782849-7d48-b118-fe58-64b393c8270a/3586984.jpg/1200x630wp-60.jpg",
+      "spotify": "https://open.spotify.com/search/Hendrix%20Frankenreiter%20Out%20Of%20This%20World",
+      "apple": "https://music.apple.com/de/album/out-of-this-world-ep/1862031336"
+    }
+  ]
+}

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Advent Calendar</title>
+<meta name="description" content="24 doors, 24 songs. A new one opens every day.">
+<meta name="theme-color" content="#101c36">
+<meta property="og:title" content="Ama’s Advent Calendar">
+<meta property="og:description" content="24 doors, 24 songs. A new one opens every day.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0BAMAAADP4xsBAAAAMFBMVEXs69Xww1rRrl3bl5TPly6Ol3yAfl4tbJwkblgfalW/T2C0MUpgOz4iPEASHDYQHDboWxbJAAAC9ElEQVR42u2aTWgTQRTH/7tJ2+BpUq2IXtJKPbcHPTeCIBRsvAiiaJAcPHjIRejNiChCL6E3QWxFhPoB2YPSQ4rEg96UghexNvZSQfzoevCjNt3xkNRG+mZ3kt2RFN9cQvKyP/7zZt7Mm3lrSZhqNhjNaEYzmtGdiZZnzKkWzV+sbb/LeCfNqfYiRf/l65WkMXS0LU7Mzpek5/obM+uLS5l7hYZq+cKlR+UwAOBNhZZ4TmPyfabJ8OYBwKPJqE1poJdUvlsBgE/KIA9GS1f1sAcASmstdDRWlBY3WDX0u9wimncZRjOa0Yxuvf0oGkP3ZIyh7RQP4/+Hlhcv+VlnL7SPfj//3FVb1521StvoIlBUWz8CjjlfyzDovP/pom30FcSE2robKCgPHN6kv6jEnYSPNXb1lVCfZTIBsvf4Wnel1ZNvY7XiQGc0oxnNaEYzejugRSDa8k+QRkKotlrJvVpTDWVG0utr7dLwdb9KdIomNFpaAx0bpsn1a2QrR5OPpP7l1ThHY3CtYPE8qeH6MADcGjtEckYnNYZx/aiif/cEgHHvbYU0PxkKdshrRf+8+nHFPpAmzcc0fK081Cw2Pgdz1InpG0Lcuv/688wJQrhcCoFuqpAN5sxNPjtnrlZgc6AzmtGMZjSj20lxWmt9I7WSGfTpPJAdM+GQfXlA3s+EUm2TL9NYtyGvlfDMCaE6MTND/bxDLB8sAT1DIdAD9B+P4yz6yuTttTY6Sz+eBazZJLAz8mG0hB9FE11QdLrRukPMkO/Vn8aicZz++QMAlE1E4+ooLCC5mXpHNoxywhKmVj7n1GMAwJqBNSSLjRJZ5OjpWhzAqmNgUb37qBvAhIn1Wn4tA8uOka1A3oCpXQYPOFlgNKMZ3VHohUhT9yYV3kM3+NY9rn9tv5kiVed8kjSfWkEhUPXCHNX9YNXqasBltTNAvS+xdRj3KmQn6vm5d5Mkdz3VudCnX0i3BgQAvEtVSfR+wbUCRjOa0YxmNKMZ3THo3xMJoBhI4C9FAAAAAElFTkSuQmCC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Advent">
+<style>
+/* Layout idea: one column on a night-sky ground, 24 doors in a 4-wide grid in shuffled order, a bottom sheet for the song. */
+:root {
+  --night: #101c36;
+  --night-2: #1a2b52;
+  --ink: #f6f1e7;
+  --muted: #a8b3cc;
+  --gold: #f0c35a;
+  --line: rgba(255, 255, 255, 0.14);
+  --font: "Avenir Next", "Avenir", "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background-color: var(--night);
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 8%, rgba(255,255,255,.55), transparent),
+    radial-gradient(1px 1px at 78% 5%, rgba(255,255,255,.45), transparent),
+    radial-gradient(1.5px 1.5px at 90% 22%, rgba(255,255,255,.4), transparent),
+    radial-gradient(1px 1px at 30% 18%, rgba(255,255,255,.35), transparent),
+    radial-gradient(1px 1px at 55% 12%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1px 1px at 6% 40%, rgba(255,255,255,.3), transparent),
+    radial-gradient(120% 60% at 50% 0%, #1b2f5c 0%, transparent 70%);
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-text-size-adjust: 100%;
+}
+body.locked { overflow: hidden; }
+.wrap {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: calc(28px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+header { margin-bottom: 24px; }
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 9vw, 2.9rem);
+  line-height: 1.04;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.lede { margin: 10px 0 0; color: var(--muted); font-size: 1.02rem; line-height: 1.45; max-width: 36ch; }
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 7px 14px 7px 12px;
+  border: 1px solid rgba(240, 195, 90, 0.38);
+  border-radius: 999px;
+  background: rgba(240, 195, 90, 0.12);
+  color: var(--gold);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; }
+
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.door {
+  --door: #b4314a; --door-hi: #cf4a63; --door-ink: #fbe9d0;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  perspective: 600px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  z-index: 0;
+}
+.door[data-tone="1"] { --door: #1f6a55; --door-hi: #2f8a70; --door-ink: #e9f5e1; }
+.door[data-tone="2"] { --door: #cf972e; --door-hi: #e6b349; --door-ink: #2b1d05; }
+.door[data-tone="3"] { --door: #2d6c9c; --door-hi: #4488bd; --door-ink: #eaf4fc; }
+.door:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 12px; }
+.door.open { z-index: 2; }
+
+.inside {
+  position: absolute; inset: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 62%, #ffeab0 0%, #f0c35a 48%, #a86d1a 100%);
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.5);
+}
+.inside img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 0.6s 0.35s; }
+.door.open .inside img { opacity: 1; }
+.badge {
+  position: absolute; left: 5px; top: 5px;
+  min-width: 22px; padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(16, 28, 54, 0.78);
+  color: var(--ink);
+  font-size: 0.72rem; font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  opacity: 0; transition: opacity 0.4s 0.7s;
+}
+.door.open .badge { opacity: 1; }
+
+.hinge {
+  position: absolute; inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.45s 0.55s;
+}
+.door.open .hinge { transform: rotateY(-128deg); opacity: 0; pointer-events: none; }
+.front, .back {
+  position: absolute; inset: 0;
+  border-radius: 10px;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.front {
+  display: grid; place-items: center;
+  background: linear-gradient(155deg, var(--door-hi), var(--door));
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.38), inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+.front::before {
+  content: ""; position: absolute; inset: 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+}
+.back { background: var(--door); transform: rotateY(180deg); filter: brightness(0.75); }
+.num {
+  position: relative;
+  color: var(--door-ink);
+  font-size: clamp(1.45rem, 7.4vw, 2rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.lock { position: absolute; bottom: 9px; left: 50%; width: 14px; height: 14px; margin-left: -7px; fill: var(--door-ink); opacity: 0.8; }
+
+.door[data-state="locked"] .front { filter: saturate(0.55) brightness(0.82); }
+.door[data-state="ready"]:not(.open)::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 13px;
+  border: 2px solid rgba(240, 195, 90, 0.55);
+  pointer-events: none;
+}
+.door[data-state="today"]:not(.open)::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 13px;
+  border: 2px solid var(--gold);
+  pointer-events: none;
+  animation: ring 2.2s ease-out infinite;
+}
+@keyframes ring { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.14); opacity: 0; } }
+.door.shake { animation: shake 0.4s; }
+@keyframes shake { 20% { transform: translateX(-4px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+
+footer { margin-top: 30px; color: var(--muted); font-size: 0.86rem; line-height: 1.55; }
+footer p { margin: 0 0 8px; max-width: 44ch; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px);
+  max-width: min(92vw, 420px);
+  padding: 11px 18px;
+  border-radius: 14px;
+  background: var(--ink); color: var(--night);
+  font-size: 0.95rem; font-weight: 600; text-align: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 20;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.overlay {
+  position: fixed; inset: 0; z-index: 10;
+  display: grid; place-items: center;
+  padding: 16px max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgba(8, 14, 30, 0.8);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.overlay[hidden] { display: none; }
+.sheet {
+  position: relative;
+  width: min(100%, 420px);
+  max-height: 100%;
+  overflow: auto;
+  padding: 18px 18px 20px;
+  border-radius: 24px;
+  background: var(--night-2);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes rise { from { transform: translateY(26px) scale(0.97); opacity: 0; } }
+.close {
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%;
+  background: rgba(16, 28, 54, 0.75); color: var(--ink);
+  cursor: pointer;
+}
+.close:focus-visible, .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.cover {
+  display: block; width: 100%; aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2f4a85, #b4314a);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+.cover.fallback { display: grid; place-items: center; font-size: 4rem; font-weight: 800; color: rgba(255,255,255,.85); }
+.daylabel { margin: 16px 0 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+.sheet h2 { margin: 6px 0 0; font-size: 1.55rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.01em; text-wrap: balance; }
+.artist { margin: 4px 0 0; font-size: 1.05rem; color: var(--muted); }
+.note { margin: 14px 0 0; padding-left: 12px; border-left: 3px solid var(--gold); line-height: 1.5; }
+.actions { display: grid; gap: 10px; margin-top: 18px; }
+.btn {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 50px; padding: 12px 18px;
+  border-radius: 14px;
+  font-weight: 700; font-size: 1rem; text-decoration: none;
+}
+.btn.spotify { background: #1ed760; color: #08210f; }
+.btn.apple { background: #fa2d48; color: #fff; }
+.empty { margin: 14px 0 4px; color: var(--muted); line-height: 1.5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hinge, .inside img, .badge { transition: none; }
+  .door[data-state="today"]:not(.open)::after, .sheet { animation: none; }
+  .door.shake { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow" id="eyebrow">December 2026</p>
+    <h1 id="title">Advent Calendar</h1>
+    <p class="lede" id="lede">24 songs, one door a day.</p>
+    <p class="status" id="status" role="status">Just a moment, hanging up the doors.</p>
+  </header>
+  <main>
+    <div class="grid" id="grid" aria-label="Doors 1 to 24"></div>
+  </main>
+  <footer>
+    <p id="tzinfo">A new door opens every day at midnight. Doors you miss stay open.</p>
+    <p>Tip: tap Share in your browser and choose “Add to Home Screen”. Then the calendar sits on your phone like an app.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var TZ = 'Europe/Berlin';
+  var params = new URLSearchParams(location.search);
+  var preview = params.has('vorschau');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var YEAR = 2026;
+  var songsByDay = {};
+  var opened = new Set();
+  var loadFailed = false;
+  var lastFocus = null;
+  var lastLoad = 0;
+  var toastTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function dayISO(d) { return YEAR + '-12-' + pad(d); }
+  function todayISO() {
+    var p = params.get('vorschau');
+    if (p !== null && /^\d{1,2}$/.test(p)) return dayISO(+p);
+    return new Intl.DateTimeFormat('sv-SE', { timeZone: TZ }).format(new Date());
+  }
+  function dateLabel(d) {
+    return new Date(Date.UTC(YEAR, 11, d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  }
+  function stateOf(d) {
+    var t = todayISO(), s = dayISO(d);
+    return t < s ? 'locked' : (t === s ? 'today' : 'ready');
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function loadOpened() {
+    try {
+      var raw = localStorage.getItem('advent-opened-' + YEAR);
+      if (raw) JSON.parse(raw).forEach(function (n) { opened.add(n); });
+    } catch (e) {}
+  }
+  function saveOpened() {
+    if (preview) return;
+    try { localStorage.setItem('advent-opened-' + YEAR, JSON.stringify(Array.from(opened))); } catch (e) {}
+  }
+
+  function order() {
+    var a = [], i;
+    for (i = 1; i <= 24; i++) a.push(i);
+    var s = 1224;
+    function rnd() {
+      s = (s + 0x6D2B79F5) | 0;
+      var t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    for (var j = a.length - 1; j > 0; j--) {
+      var k = Math.floor(rnd() * (j + 1));
+      var tmp = a[j]; a[j] = a[k]; a[k] = tmp;
+    }
+    return a;
+  }
+
+  var LOCK = '<svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.5a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+
+  function fillInside(inside, d) {
+    var song = songsByDay[d];
+    if (song && song.cover) {
+      var img = el('img');
+      img.alt = '';
+      img.decoding = 'async';
+      setCover(img, song, function () { img.remove(); });
+      inside.appendChild(img);
+    }
+    inside.appendChild(el('span', 'badge', String(d)));
+  }
+
+  function setCover(img, song, onFail) {
+    var urls = [song.cover, song.cover2].filter(Boolean), i = 0;
+    img.addEventListener('error', function () {
+      i++;
+      if (i < urls.length) img.src = urls[i]; else onFail();
+    });
+    img.src = urls[0];
+  }
+
+  function ariaFor(d, st, isOpen) {
+    if (st === 'locked') return 'Door ' + d + ', locked, opens on ' + dateLabel(d);
+    return 'Door ' + d + (isOpen ? ', opened' : ', ready to open');
+  }
+
+  function renderGrid() {
+    var grid = $('grid');
+    grid.textContent = '';
+    order().forEach(function (d, i) {
+      var st = stateOf(d);
+      var isOpen = opened.has(d) && st !== 'locked';
+      var b = el('button', 'door' + (isOpen ? ' open' : ''));
+      b.type = 'button';
+      b.dataset.day = d;
+      b.dataset.state = st;
+      b.dataset.tone = String((i + Math.floor(i / 4)) % 4);
+      b.setAttribute('aria-label', ariaFor(d, st, isOpen));
+      var inside = el('span', 'inside');
+      if (isOpen) fillInside(inside, d);
+      var hinge = el('span', 'hinge');
+      var front = el('span', 'front');
+      front.appendChild(el('span', 'num', String(d)));
+      if (st === 'locked') front.insertAdjacentHTML('beforeend', LOCK);
+      hinge.appendChild(front);
+      hinge.appendChild(el('span', 'back'));
+      b.appendChild(inside);
+      b.appendChild(hinge);
+      b.addEventListener('click', function () { onDoor(d, b); });
+      grid.appendChild(b);
+    });
+  }
+
+  function renderStatus() {
+    var t = todayISO();
+    var txt;
+    if (t < dayISO(1)) txt = 'It all starts on 1 December.';
+    else if (t > dayISO(24)) txt = 'All 24 doors are open.';
+    else txt = 'Today is door ' + parseInt(t.slice(8), 10) + '.';
+    $('status').textContent = txt;
+  }
+
+  function renderHeader(data) {
+    $('eyebrow').textContent = 'December ' + YEAR;
+    var fuer = (data.fuer || '').trim();
+    var von = (data.von || '').trim();
+    var title = fuer ? fuer + (/s$/i.test(fuer) ? '’' : '’s') + ' Advent Calendar' : 'Advent Calendar';
+    $('title').textContent = title;
+    document.title = title;
+    $('lede').textContent = von ? '24 songs from ' + von + ', one door a day.' : '24 songs, one door a day.';
+  }
+
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  function onDoor(d, b) {
+    var st = stateOf(d);
+    if (st === 'locked') {
+      b.classList.remove('shake');
+      void b.offsetWidth;
+      b.classList.add('shake');
+      toast('Door ' + d + ' opens on ' + dateLabel(d) + '.');
+      return;
+    }
+    if (!b.classList.contains('open')) {
+      opened.add(d);
+      saveOpened();
+      fillInside(b.querySelector('.inside'), d);
+      b.setAttribute('aria-label', ariaFor(d, st, true));
+      b.classList.add('open');
+      setTimeout(function () { showSheet(d, b); }, reduced ? 0 : 800);
+    } else {
+      showSheet(d, b);
+    }
+  }
+
+  function showSheet(d, trigger) {
+    lastFocus = trigger || document.activeElement;
+    var song = songsByDay[d];
+    var sheet = $('sheet');
+    sheet.textContent = '';
+
+    var close = el('button', 'close');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Close');
+    close.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';
+    close.addEventListener('click', closeSheet);
+    sheet.appendChild(close);
+
+    if (song && !loadFailed) {
+      var cover;
+      if (song.cover) {
+        cover = el('img', 'cover');
+        cover.alt = 'Cover art for ' + (song.titel || 'the song');
+        setCover(cover, song, function () {
+          cover.replaceWith(el('div', 'cover fallback', (song.titel || '♪').charAt(0)));
+        });
+      } else {
+        cover = el('div', 'cover fallback', (song.titel || '♪').charAt(0));
+      }
+      sheet.appendChild(cover);
+      sheet.appendChild(el('p', 'daylabel', 'Door ' + d + ' · ' + dateLabel(d)));
+      var h = el('h2', '', song.titel || 'Untitled');
+      h.id = 'sheet-title';
+      sheet.appendChild(h);
+      if (song.interpret) sheet.appendChild(el('p', 'artist', song.interpret));
+      if (song.nachricht) sheet.appendChild(el('p', 'note', song.nachricht));
+      var actions = el('div', 'actions');
+      if (song.spotify) actions.appendChild(link('btn spotify', 'Listen on Spotify', song.spotify));
+      if (song.apple) actions.appendChild(link('btn apple', 'Listen on Apple Music', song.apple));
+      if (actions.children.length) sheet.appendChild(actions);
+    } else {
+      sheet.appendChild(el('p', 'daylabel', 'Door ' + d + ' · ' + dateLabel(d)));
+      var h2 = el('h2', '', loadFailed ? 'Couldn’t load the songs' : 'This door is still empty');
+      h2.id = 'sheet-title';
+      sheet.appendChild(h2);
+      sheet.appendChild(el('p', 'empty', loadFailed
+        ? 'Check your internet connection and reload the page.'
+        : 'A song is on its way. Check back a little later.'));
+    }
+
+    $('overlay').hidden = false;
+    document.body.classList.add('locked');
+    close.focus();
+  }
+
+  function link(cls, text, href) {
+    var a = el('a', cls, text);
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    return a;
+  }
+
+  function closeSheet() {
+    $('overlay').hidden = true;
+    document.body.classList.remove('locked');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  $('overlay').addEventListener('click', function (e) { if (e.target === this) closeSheet(); });
+  document.addEventListener('keydown', function (e) {
+    if ($('overlay').hidden) return;
+    if (e.key === 'Escape') { closeSheet(); return; }
+    if (e.key === 'Tab') {
+      var f = $('sheet').querySelectorAll('button, a[href]');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  function load() {
+    return fetch('songs.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        loadFailed = false;
+        YEAR = data.jahr || 2026;
+        if (data.zeitzone) TZ = data.zeitzone;
+        $('tzinfo').textContent = 'A new door opens every day at midnight (' + TZ.split('/').pop().replace(/_/g, ' ') + ' time). Doors you miss stay open.';
+        songsByDay = {};
+        (data.songs || []).forEach(function (s) { songsByDay[s.tag] = s; });
+        renderHeader(data);
+      })
+      .catch(function () { loadFailed = true; });
+  }
+
+  function refresh() {
+    lastLoad = Date.now();
+    return load().then(function () {
+      loadOpened();
+      renderStatus();
+      renderGrid();
+    });
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && $('overlay').hidden && Date.now() - lastLoad > 60000) refresh();
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
