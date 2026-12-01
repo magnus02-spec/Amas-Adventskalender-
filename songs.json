@@ -4,14 +4,29 @@
   "fuer": "Ama",
   "von": "Magnus",
   "songs": [
-    {
-      "tag": 1,
-      "titel": "Out Of This World (EP)",
-      "interpret": "Hendrix Frankenreiter",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3d/78/28/3d782849-7d48-b118-fe58-64b393c8270a/3586984.jpg/600x600bb.jpg",
-      "cover2": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3d/78/28/3d782849-7d48-b118-fe58-64b393c8270a/3586984.jpg/1200x630wp-60.jpg",
-      "spotify": "https://open.spotify.com/search/Hendrix%20Frankenreiter%20Out%20Of%20This%20World",
-      "apple": "https://music.apple.com/de/album/out-of-this-world-ep/1862031336"
-    }
+    {"tag": 1, "titel": "Out Of This World", "interpret": "Hendrix Frankenreiter", "cover": "https://i.scdn.co/image/ab67616d0000b273451b2ad18c4eb93112123e9b", "spotify": "https://open.spotify.com/track/3A8iKzOmsL2LrmIl8MqLO7"},
+    {"tag": 2, "titel": "Lobby Calls", "interpret": "The Rions", "cover": "https://i.scdn.co/image/ab67616d0000b2738acfcc88c2ecd4ec0efcca24", "spotify": "https://open.spotify.com/track/0db2TvoGAwxaswnsTpE5fG"},
+    {"tag": 3, "titel": "Where Do We Go From Here", "interpret": "Charles Bradley, Menahan Street Band", "cover": "https://i.scdn.co/image/ab67616d0000b27364558c100755ffd78cb4f9d0", "spotify": "https://open.spotify.com/track/0Affp5QQ5KTDRK9RuiNYvI"},
+    {"tag": 4, "titel": "Excuse Me", "interpret": "Pacific Avenue", "cover": "https://i.scdn.co/image/ab67616d0000b273af7a01eca1efeaaf8b1ccba4", "spotify": "https://open.spotify.com/track/49hnOIvCWIxyyf83FgzOgA"},
+    {"tag": 5, "titel": "Liquorlip Loaded Gun", "interpret": "Sticky Fingers", "cover": "https://i.scdn.co/image/ab67616d0000b2733782d9f9058ef3cc963c09cc", "spotify": "https://open.spotify.com/track/75OkRq6IjAcnSaBcvFq3oY"},
+    {"tag": 6, "titel": "I Never See Her", "interpret": "Spacey Jane", "cover": "https://i.scdn.co/image/ab67616d0000b273bf70653e76332a5c41e10515", "spotify": "https://open.spotify.com/track/4Mk8CHwAOp9VDoauZ5y7h8"},
+    {"tag": 7, "titel": "New Estate", "interpret": "Giant Rooks", "cover": "https://i.scdn.co/image/ab67616d0000b2736878ed1093c68eaea86e8edc", "spotify": "https://open.spotify.com/track/1leevsPevjdSMSnhsTUvKM"},
+    {"tag": 8, "titel": "Wait For The Rain To Die Down", "interpret": "Luke Grimes", "cover": "https://i.scdn.co/image/ab67616d0000b273efdaec9d077393493eeb539b", "spotify": "https://open.spotify.com/track/7bFIvCLeqahWr0G4wyyMwp"},
+    {"tag": 9, "titel": "Dosed", "interpret": "Red Hot Chili Peppers", "cover": "https://i.scdn.co/image/ab67616d0000b273de1af2785a83cc660155a0c4", "spotify": "https://open.spotify.com/track/1iFIZUVDBCCkWe705FLXto"},
+    {"tag": 10, "titel": "Unnecessary", "interpret": "The Grogans", "cover": "https://i.scdn.co/image/ab67616d0000b273a08093a71141c83616a19c30", "spotify": "https://open.spotify.com/track/532EUpQuvbE54366LJvTtc"},
+    {"tag": 11, "titel": "Settle Me Down", "interpret": "The Vanns", "cover": "https://i.scdn.co/image/ab67616d0000b2732293fe4267a24438733030a2", "spotify": "https://open.spotify.com/track/4T4QzxxaYhXiKp4te88s6x"},
+    {"tag": 12, "titel": "Ausgehen", "interpret": "AnnenMayKantereit", "cover": "https://i.scdn.co/image/ab67616d0000b2736571b29e6b681b277f4f949a", "spotify": "https://open.spotify.com/track/1uEQkaqiykbvR91UAHYGpk"},
+    {"tag": 13, "titel": "Hollywood's Bleeding", "interpret": "Post Malone", "cover": "https://i.scdn.co/image/ab67616d0000b2739478c87599550dd73bfa7e02", "spotify": "https://open.spotify.com/track/7sWRlDoTDX8geTR8zzr2vt"},
+    {"tag": 14, "titel": "That Message", "interpret": "Holy Holy", "cover": "https://i.scdn.co/image/ab67616d0000b273b0ae68e5a092871296a07cfb", "spotify": "https://open.spotify.com/track/0nornO3qOZgu80UdC3Qs8h"},
+    {"tag": 15, "titel": "say something", "interpret": "Royel Otis", "cover": "https://i.scdn.co/image/ab67616d0000b27349fab21f824cbecbec65299b", "spotify": "https://open.spotify.com/track/5QrXG4SLiyAo58HaHEJi19"},
+    {"tag": 16, "titel": "Tieduprightnow", "interpret": "Parcels", "cover": "https://i.scdn.co/image/ab67616d0000b2735293681f1d72c22430e382e0", "spotify": "https://open.spotify.com/track/66tkDkPsznE5zIHNt4QkXB"},
+    {"tag": 17, "titel": "Multiple Facets of The Same Diamond", "interpret": "Sticky Fingers", "cover": "https://i.scdn.co/image/ab67616d0000b273fe9f872d1b88cce9e1d5d8e7", "spotify": "https://open.spotify.com/track/2GDcv5SzVpG1aBuTtRBgJa"},
+    {"tag": 18, "titel": "Buried", "interpret": "Kyle Shirk", "cover": "https://i.scdn.co/image/ab67616d0000b273b22c2692000278e53a024382", "spotify": "https://open.spotify.com/track/1dTc6r5Ktv1Ahwa8t2A9ex"},
+    {"tag": 19, "titel": "Robbery", "interpret": "Lime Cordiale", "cover": "https://i.scdn.co/image/ab67616d0000b2732ad905ceb12f622bbc5bdafa", "spotify": "https://open.spotify.com/track/5iAxcPoyxt0HWU5sZToqe5"},
+    {"tag": 20, "titel": "Overpass Graffiti", "interpret": "Ed Sheeran", "cover": "https://i.scdn.co/image/ab67616d0000b273dc806722f6802a8ea9953c89", "spotify": "https://open.spotify.com/track/4btFHqumCO31GksfuBLLv3"},
+    {"tag": 21, "titel": "Yellow Mellow", "interpret": "Ocean Alley", "cover": "https://i.scdn.co/image/ab67616d0000b27339aae9fd82532542b19c8e60", "spotify": "https://open.spotify.com/track/6ehgCYEjaYWAYRBVAUEILF"},
+    {"tag": 22, "titel": "The Sun Comes Up", "interpret": "Mako Road", "cover": "https://i.scdn.co/image/ab67616d0000b273b1472111dcfb4c0eb5bf5bde", "spotify": "https://open.spotify.com/track/6aNVEIjxBi4gm0t1CFg7uk"},
+    {"tag": 23, "titel": "Night Light", "interpret": "The Rions", "cover": "https://i.scdn.co/image/ab67616d0000b273c4ee6833f3ce06dd4edd9749", "spotify": "https://open.spotify.com/track/5g4VW1FmFDXixu1VEiHAVz"},
+    {"tag": 24, "titel": "Peaceful Place", "interpret": "Leon Bridges", "cover": "https://i.scdn.co/image/ab67616d0000b273f48c6b7df709454b5785253e", "spotify": "https://open.spotify.com/track/7g4JvjIMwC4gi6gBPKOqnz"}
   ]
 }
